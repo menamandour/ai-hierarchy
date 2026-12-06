@@ -1,58 +1,556 @@
-<div class="grid">
-  <div class="card">
-    <h3>1. الذكاء الاصطناعي (AI)</h3>
-    <p>قدرة الأنظمة على محاكاة السلوك الذكي واتخاذ القرار وحل المشكلات.</p>
-    <p><strong>مثال:</strong> أنظمة التوصية والمساعدات الذكية.</p>
-  </div>
-  <div class="card">
-    <h3>2. التعلم الآلي (ML)</h3>
-    <p>تعلم الأنظمة من البيانات واكتشاف الأنماط تلقائياً دون كتابة قواعد لكل حالة.</p>
-    <p><strong>مثال:</strong> تصنيف الرسائل المزعجة (Spam) أو توقع المبيعات.</p>
-  </div>
-  <div class="card">
-    <h3>3. التعلم العميق (DL)</h3>
-    <p>فرع من التعلم الآلي يعتمد على شبكات عصبية متعددة الطبقات لمعالجة البيانات المعقدة.</p>
-    <p><strong>مثال:</strong> التعرف على الوجوه والصور والصوت.</p>
-  </div>
-  <div class="card">
-    <h3>4. الذكاء التوليدي (GenAI)</h3>
-    <p>نماذج متقدمة تولّد محتوى جديداً وأصلياً بناءً على ما تعلمته.</p>
-    <p><strong>مثال:</strong> كتابة نصوص أو توليد صور أو إنشاء أكواد برمجية.</p>
-  </div>
-</div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسلسل الهيكلي للذكاء الاصطناعي | AI, ML, DL, GenAI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070d1a;
+      --surface: #0f172a;
+      --card: #131e36;
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --secondary: #818cf8;
+      --accent: #34d399;
+      --warm: #fbbf24;
+    }
 
-<div class="box">
-  <h2>مقارنة سريعة وخاتمة</h2>
-  <table>
-    <thead>
-      <tr>
-        <th>المستوى</th>
-        <th>الفكرة الأساسية</th>
-        <th>مثال تطبيقي</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>الذكاء الاصطناعي (AI)</td>
-        <td>المظلة الشاملة لمحاكاة الذكاء البشري</td>
-        <td>روبوتات خدمة العملاء الذكية</td>
-      </tr>
-      <tr>
-        <td>التعلم الآلي (ML)</td>
-        <td>التعلم من البيانات والأنماط</td>
-        <td>توقع أسعار أو نتائج من بيانات سابقة</td>
-      </tr>
-      <tr>
-        <td>التعلم العميق (DL)</td>
-        <td>شبكات عصبية عميقة متعددة الطبقات</td>
-        <td>تمييز الصور الطبية أو الكاميرات</td>
-      </tr>
-      <tr>
-        <td>الذكاء التوليدي (GenAI)</td>
-        <td>إنتاج محتوى جديد ومبتكر</td>
-        <td>توليد مقال أو صورة أو كود</td>
-      </tr>
-    </tbody>
-  </table>
-  <p style="margin-top: 16px;">
-    <
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #132347 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    /* Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(7, 13, 26, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.92rem;
+      opacity: 0.85;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      opacity: 1;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: auto;
+      padding: 64px 20px 44px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.8vw, 3rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+    }
+
+    .meta-box {
+      background: rgba(19, 30, 54, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.95rem;
+    }
+
+    .meta-box span strong {
+      color: var(--primary);
+    }
+
+    /* Nested Hierarchy Visual */
+    .visual-card {
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+    }
+
+    .visual-title {
+      text-align: center;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text);
+    }
+
+    .ring {
+      border-radius: 18px;
+      padding: 14px;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      background: rgba(56, 189, 248, 0.06);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .ring:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .ring-ml {
+      margin-top: 10px;
+      border-color: rgba(129, 140, 248, 0.45);
+      background: rgba(129, 140, 248, 0.09);
+    }
+
+    .ring-dl {
+      margin-top: 10px;
+      border-color: rgba(52, 211, 153, 0.45);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .ring-genai {
+      margin-top: 10px;
+      border-color: rgba(251, 191, 36, 0.55);
+      background: rgba(251, 191, 36, 0.13);
+    }
+
+    .ring-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .ring-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1120px;
+      margin: auto;
+      padding: 36px 20px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+      font-weight: 800;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Filter Buttons */
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--primary);
+      color: #061021;
+      border-color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+    }
+
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .example-box {
+      background: rgba(7, 13, 26, 0.65);
+      border-right: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: rgba(56, 189, 248, 0.12);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Conclusion */
+    .conclusion {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.14));
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+
+    .conclusion h3 {
+      margin: 0 0 10px;
+      font-size: 1.3rem;
+    }
+
+    .conclusion p {
+      margin: 0;
+      color: var(--text);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 16px 40px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+      margin-top: 30px;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a class="brand" href="#">AI Hierarchy</a>
+      <div class="nav-links">
+        <a href="#levels">المستويات الأربعة</a>
+        <a href="#comparison">جدول المقارنة</a>
+        <a href="#conclusion">الخاتمة</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="badge">مشروع مادة البرمجة والذكاء الاصطناعي • الصف الثاني الثانوي</div>
+      <h1>التسلسل الهيكلي <span class="gradient-text">للذكاء الاصطناعي</span></h1>
+      <p>
+        رحلة منظمة لفهم العلاقة المتداخلة بين الذكاء الاصطناعي (AI)، والتعلم الآلي (ML)، والتعلم العميق (DL)، والذكاء الاصطناعي التوليدي (GenAI) وكيف يتطور كل مستوى نحو قدرات أعمق وأكثر ابتكاراً.
+      </p>
+      <div class="meta-box">
+        <span><strong>الطالبة:</strong> ميار صالح شريف</span>
+        <span><strong>المدرسة:</strong> مدرسة حمزة السنباطي الثانوية بنات</span>
+      </div>
+    </div>
+
+    <div class="visual-card">
+      <div class="visual-title">تدرج الدوائر من الأوسع إلى الأحدث تخصصاً</div>
+      <div class="ring" onclick="selectFilter('ai')">
+        <div class="ring-label"><span>AI — الذكاء الاصطناعي</span><span>المظلة الشاملة</span></div>
+        <div class="ring ring-ml" onclick="event.stopPropagation(); selectFilter('ml')">
+          <div class="ring-label"><span>ML — التعلم الآلي</span><span>التعلم من البيانات</span></div>
+          <div class="ring ring-dl" onclick="event.stopPropagation(); selectFilter('dl')">
+            <div class="ring-label"><span>DL — التعلم العميق</span><span>شبكات عصبية متعددة الطبقات</span></div>
+            <div class="ring ring-genai" onclick="event.stopPropagation(); selectFilter('genai')">
+              <div class="ring-label"><span>GenAI — الذكاء التوليدي</span><span>إنتاج محتوى جديد ومبتكر</span></div>
+              <div class="ring-sub">نصوص • صور • أكواد • أصوات</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="levels">
+    <div class="section-head">
+      <h2>المستويات الأربعة في التسلسل الهيكلي</h2>
+      <p>اختر مستوى لعرض تفاصيله أو اعرض الكل لمقارنة الصورة الكاملة.</p>
+    </div>
+
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all" onclick="selectFilter('all')">عرض الكل</button>
+      <button class="filter-btn" data-filter="ai" onclick="selectFilter('ai')">الذكاء الاصطناعي (AI)</button>
+      <button class="filter-btn" data-filter="ml" onclick="selectFilter('ml')">التعلم الآلي (ML)</button>
+      <button class="filter-btn" data-filter="dl" onclick="selectFilter('dl')">التعلم العميق (DL)</button>
+      <button class="filter-btn" data-filter="genai" onclick="selectFilter('genai')">الذكاء التوليدي (GenAI)</button>
+    </div>
+
+    <div class="cards" id="cardsGrid">
+      <article class="card" data-level="ai">
+        <div>
+          <span class="tag">المستوى 01 • الإطار العام</span>
+          <h3>الذكاء الاصطناعي (AI)</h3>
+          <p>
+            المجال الأوسع الذي يهدف إلى بناء أنظمة قادرة على محاكاة جوانب من الذكاء البشري مثل الفهم، التحليل، حل المشكلات، واتخاذ القرار.
+          </p>
+        </div>
+        <div class="example-box"><strong>مثال تطبيقي:</strong> أنظمة التوصية الذكية ومساعدات الصوت والأنظمة الخبيرة.</div>
+      </article>
+
+      <article class="card" data-level="ml">
+        <div>
+          <span class="tag">المستوى 02 • فرع من AI</span>
+          <h3>التعلم الآلي (ML)</h3>
+          <p>
+            منهج داخل الذكاء الاصطناعي يمكّن النموذج من تعلم الأنماط والعلاقات مباشرة من البيانات وتحسين أدائه تلقائياً دون كتابة قواعد صريحة لكل حالة.
+          </p>
+        </div>
+        <div class="example-box"><strong>مثال تطبيقي:</strong> فلترة الرسائل المزعجة (Spam) والتنبؤ بالمبيعات أو الأسعار.</div>
+      </article>
+
+      <article class="card" data-level="dl">
+        <div>
+          <span class="tag">المستوى 03 • فرع من ML</span>
+          <h3>التعلم العميق (DL)</h3>
+          <p>
+            تخصص متقدم داخل التعلم الآلي يعتمد على شبكات عصبية اصطناعية عميقة متعددة الطبقات لاستخلاص الخصائص المعقدة من كميات كبيرة من البيانات.
+          </p>
+        </div>
+        <div class="example-box"><strong>مثال تطبيقي:</strong> التعرف على الوجوه، تحليل الصور الطبية، والتعرف على الكلام.</div>
+      </article>
+
+      <article class="card" data-level="genai">
+        <div>
+          <span class="tag">المستوى 04 • تطبيق متقدم</span>
+          <h3>الذكاء التوليدي (GenAI)</h3>
+          <p>
+            نماذج ذكاء اصطناعي متقدمة لا تكتفي بالتصنيف أو التنبؤ، بل تُنشئ محتوى جديداً وأصلياً بناءً على الأنماط التي تعلمتها أثناء التدريب.
+          </p>
+        </div>
+        <div class="example-box"><strong>مثال تطبيقي:</strong> توليد المقالات والملخصات، تصميم الصور، وكتابة أو شرح الأكواد.</div>
+      </article>
+    </div>
+  </section>
+
+  <section id="comparison">
+    <div class="section-head">
+      <h2>مقارنة شاملة بين المستويات الأربعة</h2>
+      <p>نظرة سريعة توضح الفارق الجوهري بين كل مفهوم ودوره في المنظومة.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>المفهوم</th>
+            <th>العلاقة الهرمية</th>
+            <th>آلية العمل الأساسية</th>
+            <th>المخرجات / الاستخدام الأبرز</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>AI</strong></td>
+            <td>المظلة الأشمل</td>
+            <td>قواعد، منطق، ونماذج ذكية متنوعة</td>
+            <td>اتخاذ قرار وحل مشكلات ذكية</td>
+          </tr>
+          <tr>
+            <td><strong>ML</strong></td>
+            <td>جزء من AI</td>
+            <td>التدريب على البيانات واستنتاج الأنماط</td>
+            <td>تنبؤات وتصنيفات مبنية على البيانات</td>
+          </tr>
+          <tr>
+            <td><strong>DL</strong></td>
+            <td>جزء من ML</td>
+            <td>شبكات عصبية متعددة الطبقات</td>
+            <td>فهم الصور والصوت والبيانات المعقدة</td>
+          </tr>
+          <tr>
+            <td><strong>GenAI</strong></td>
+            <td>تطور متقدم يبني على النماذج العميقة</td>
+            <td>تعلّم توزيع الأنماط لإنتاج الجديد</td>
+            <td>توليد نصوص، صور، أكواد، ووسائط جديدة</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="conclusion">
+      <h3>خاتمة المشروع</h3>
+      <p>
+        يُظهر التسلسل الهرمي (AI ← ML ← DL ← GenAI) أن التطور التقني يسير نحو أنظمة أكثر مرونة وقدرة على التعامل مع البيانات المعقدة وإنتاج حلول ومحتوى مبتكر. وفهم هذه الفروق يساعدنا على اختيار التقنية الأنسب لكل مشكلة برمجية أو تطبيقية.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    مشروع مدرسي • مادة البرمجة والذكاء الاصطناعي • إعداد: ميار صالح شريف • مدرسة حمزة السنباطي الثانوية بنات
+  </footer>
+
+  <script>
+    function selectFilter(level) {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.card');
+
+      buttons.forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === level);
+      });
+
+      cards.forEach(card => {
+        const match = level === 'all' || card.dataset.level === level;
+        card.style.display = match ? 'flex' : 'none';
+      });
+
+      if (level !== 'all') {
+        document.getElementById('levels').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+</body>
+</html>
